@@ -1,0 +1,145 @@
+% Reconstructed from public/agriya-yadav-cv.pdf (GitHub main, 14 November 2026).
+% This is an editable, stand-alone reconstruction, not the original source.
+% Compile with: pdflatex agriya-yadav-research-scientist-cv.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[a4paper,left=0.45in,right=0.45in,top=0.30in,bottom=0.30in]{geometry}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\definecolor{sectioncolor}{HTML}{9A3D24}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\raggedright
+
+% Global layout controls.
+\newlength{\entryindent}
+\setlength{\entryindent}{7.2bp}
+\newcommand{\cvsection}[2][]{%
+  \par\addvspace{7.5bp}%
+  {\color{sectioncolor}\large\scshape #2\if\relax\detokenize{#1}\relax\else\hspace{4bp}{\normalfont\small\itshape #1}\fi\par}%
+  \vspace{1.5bp}\hrule height 0.4pt\vspace{7.5bp}%
+}
+\newenvironment{cventries}{%
+  \begin{list}{}{\setlength{\leftmargin}{\entryindent}\setlength{\rightmargin}{0pt}%
+    \setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}\setlength{\parsep}{0pt}\setlength{\itemsep}{0pt}}\item[]%
+}{\end{list}}
+\newcommand{\cvheading}[4]{%
+  {\normalsize\textbf{#1}\hfill #2\par}%
+  {\small\itshape #3\hfill #4\par}%
+}
+\newcommand{\cvproject}[4]{%
+  \textbf{#1}: \textit{#2}\enspace\textbar\enspace #3\hfill #4\par
+}
+\newcommand{\cvdated}[2]{\textbf{#1}\hfill #2\par}
+\newcommand{\entryspace}{\par\vspace{3bp}}
+\newenvironment{cvbullets}{%
+  \begin{itemize}[leftmargin=15.8bp,labelsep=5.1bp,label={\normalsize\textbullet},
+    topsep=0pt,partopsep=0pt,parsep=0pt,itemsep=1bp]%
+}{\end{itemize}}
+\newcommand{\paper}[2]{\item \textit{#1}\hfill #2}
+
+\begin{document}
+\small
+
+% CONTACT
+{\centering
+ {\Huge\scshape Agriya Yadav\par}
+ \vspace{1bp}
+ \href{mailto:agriya.yadav_ug2023@ashoka.edu.in}{agriya.yadav\_ug2023@ashoka.edu.in}
+ \hspace{4bp}$|$\hspace{4bp}
+ \href{https://agriya-yadav.vercel.app}{agriya-yadav.vercel.app}
+ \hspace{4bp}$|$\hspace{4bp}
+ \href{https://github.com/PuffBear}{GitHub}
+ \hspace{4bp}$|$\hspace{4bp}
+ \href{https://www.linkedin.com/in/agriya-yadav/}{LinkedIn}\par
+ \vspace{2bp}
+ \textit{Research interests: multi-agent RL, partial observability, risk-sensitive decision-making, and reliable autonomous agents.}\par
+}
+
+\cvsection{Education}
+\begin{cventries}
+\cvheading{Ashoka University}{Sonipat, India}
+ {B.Sc. (4-year) Mathematics and Computer Science; Minor in Entrepreneurial Leadership \& Strategy}{Aug. 2023 -- May 2027}
+\begin{cvbullets}
+  \item CGPA 3.31/4.00. Relevant coursework: Graduate Reinforcement Learning, Machine Learning, Data Management and Methods, Linear Algebra, Design and Analysis of Algorithms, Information Security.
+\end{cvbullets}
+\entryspace
+\cvheading{London School of Economics}{London, UK}
+ {Summer School in Mathematics and Research Techniques: Real Analysis}{Jul. -- Aug. 2025}
+\end{cventries}
+
+\cvsection{Work Experience}
+\begin{cventries}
+\cvheading{AI Intern}{May 2026 -- Jul. 2026}{Wipro}{Gurugram, India}
+\begin{cvbullets}
+ \item Designed a multi-agent reinforcement learning framework for a \textbf{six-node multi-echelon inventory network} to investigate coordination failures under mixed reward objectives.
+ \item Developed a statistical methodology for locating coordination-collapse boundaries, estimating a critical threshold of \textbf{0.666} with bootstrap confidence interval \textbf{[0.635, 0.694]}.
+ \item Quantified how additional training shifted the failure boundary from \textbf{0.822 to 0.573}, while loss-averse reward design shifted it from \textbf{0.585 to 0.854}.
+\end{cvbullets}
+\entryspace
+\cvheading{ML Software Engineering Intern}{May 2025 -- Jul. 2025}{Austere Systems}{India}
+\begin{cvbullets}
+ \item Delivered applied ML solutions across \textbf{5 client projects}, reducing query mismatches by \textbf{68\%} and implementing OCR and table-extraction pipelines.
+ \item Fine-tuned \textbf{Mistral-7B} with LoRA and 4-bit quantisation for parameter-efficient model adaptation.
+\end{cvbullets}
+\end{cventries}
+
+\cvsection{Research Experience}
+\begin{cventries}
+\cvheading{Undergraduate Research Assistant}{Sep. 2025 -- Jan. 2026; Mar. 2026 -- Present}
+ {Ashoka University}{Sonipat, India}
+\begin{cvbullets}
+ \item \textbf{With Prof. Debayan Gupta:} Developed POPEG, a partially observable pursuit--evasion benchmark with a \textbf{60-condition} reference map, and evaluated MAPPO, QMIX, MAT, MAVEN and R-MAPPO.
+ \item Identified an information-to-coordination gap: learned controllers detected evaders in 30--44\% of episodes but captured after only 7--13\% of contacts.
+ \item \textbf{With Prof. Anirban Sen:} Investigated political stance modelling across \textbf{7.1M} retweets from 960 influencers; fine-tuned Mistral-7B with LoRA (\textbf{77.5\%} accuracy vs. 52--58\% for BERT-family baselines).
+\end{cvbullets}
+\end{cventries}
+
+\cvsection{Research Papers}
+\begin{itemize}[leftmargin=15.8bp,labelsep=5.1bp,topsep=0pt,partopsep=0pt,parsep=0pt,itemsep=1.0bp]
+ \item \href{https://agriya-yadav.vercel.app/research/popeg}{\textit{POPEG: Selecting Pursuit Tasks and Characterizing Controller Failures.}} \hfill AAMAS 2027
+ \item \href{https://agriya-yadav.vercel.app/research/cpt-gradient-dynamics}{\textit{Probability Weighting Traps Risk-Sensitive Learners in Multi-Agent Coordination.}} \hfill AAMAS 2027
+ \item \textit{Acknowledgement Does Not Imply Compatibility.} \hfill Math4AI, AAAI 2027
+ \item \textit{Beyond the Benchmark: Measuring Researcher-Time Displacement When AI Tasks Fail.} \hfill CALE-AI, AAAI 2027
+\end{itemize}
+
+\cvsection{Projects}
+\begin{cventries}
+\cvproject{TaskBound}{prompt-injection defense for tool-using LLM agents}{AgentDojo, GPT-4o-mini}{Sep. 2026}
+\begin{cvbullets}
+ \item {\spaceskip=2.4bp plus 0.5bp minus 0.4bp Deterministic authorisation gate checking every tool call's action, destination, resource, data, delegation and scope against the user's task: attack success \textbf{50\% $\to$ 0\%} with no benign regressions; attacked-task utility \textbf{4/12 $\to$ 9/12} on a sealed held-out set.\par}
+\end{cvbullets}
+\entryspace
+\cvproject{h-ShARC}{risk-averse arc routing under distribution shift}{PyTorch, transformers, CVaR-REINFORCE}{2025 -- 2026}
+\begin{cvbullets}
+ \item Shift-conditioned transformer pointer policy trained on the worst 10\% of rollouts: \textbf{about 14\% lower CVaR}$_{0.1}$ makespan than a risk-neutral policy at every shift severity, for a 3--6\% higher mean.
+\end{cvbullets}
+\end{cventries}
+
+\cvsection{Leadership \& Achievements}
+\begin{cventries}
+\cvdated{Teaching Assistant, Machine Learning (3000-level), Ashoka University}{Monsoon 2026}
+\entryspace
+\cvdated{Captain, Team India, Junior Davis Cup}{2019 -- 2022}
+\begin{cvbullets}
+ \item Led India to 3rd at the World Junior Tennis Championship and 3rd at the Asian Grade A Championship. Ranked \#1 in India (AITA U-14 and U-16) and \#1 in Asia; semifinalist, Junior Australian Open; podium, Qatar Open.
+\end{cvbullets}
+\entryspace
+\textbf{International Quant Championship (WorldQuant BRAIN), Stage 1}: rank 3,000 of 152,000 (top 2\%)\par
+\end{cventries}
+
+\cvsection{Technical Skills}
+\begin{cventries}
+\textbf{Reinforcement learning \& decision theory:} MARL, PPO, MAPPO, QMIX, CFR, POMDPs, Dec-POMDPs, cumulative prospect theory, CVaR, game theory, Bayesian optimisation\par
+\textbf{Research methods:} Benchmark design, controlled experiments, ablations, statistical inference, bootstrap confidence intervals\par
+\textbf{Programming \& ML:} Python, C/C++, SQL, JavaScript, PyTorch, scikit-learn, Hugging Face (PEFT/LoRA)\par
+\textbf{Simulation \& systems:} PyBullet, MuJoCo, Git, Docker, Linux, AWS, FastAPI, Node.js, MySQL, PostgreSQL\par
+\end{cventries}
+\end{document}
