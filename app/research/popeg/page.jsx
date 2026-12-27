@@ -1,7 +1,7 @@
 "use client";
 import React from 'react';
 import {
-  TerminalBlock, SectionRule, PaperHeader, ReviewNotice, RequestFullWriteup,
+  TerminalBlock, SectionRule, PaperHeader, RequestFullWriteup,
   tableWrap, table, th, thR, td, tdR, tdLabel,
 } from "@/components/Paper";
 import { ReferenceMap } from "@/components/WorkFigures";
@@ -12,8 +12,6 @@ export default function PopegPage() {
 
       <PaperHeader
         eyebrow="01"
-        venue="AAMAS 2027"
-        status="submitted"
         year="2027"
         title="POPEG: Selecting pursuit tasks and characterizing controller failures."
         authors={["A. YADAV", "w/ Prof. D. GUPTA", "ASHOKA UNIV."]}
@@ -165,10 +163,6 @@ export default function PopegPage() {
           "A practical procedure for using POPEG to evaluate a new controller, and the limitations",
         ]}
       />
-
-      <ReviewNotice>
-        Submitted to AAMAS 2027; the manuscript stays off the site while it is under review.
-      </ReviewNotice>
     </article>
   );
 }

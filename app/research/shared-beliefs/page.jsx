@@ -1,7 +1,7 @@
 "use client";
 import React from 'react';
 import {
-  SectionRule, PaperHeader, ReviewNotice, RequestFullWriteup,
+  SectionRule, PaperHeader, RequestFullWriteup,
 } from "@/components/Paper";
 import { PrecisionUtilityChart, PolicyMatchedChart } from "@/components/Charts";
 
@@ -10,9 +10,7 @@ export default function SharedBeliefsPage() {
     <article className="container-prose" style={{ padding: "48px var(--s-7) 32px" }}>
 
       <PaperHeader
-        eyebrow="04"
-        venue="TMLR"
-        status="submitted"
+        eyebrow="03"
         year="2026"
         title="When more accurate shared beliefs hurt: memory, diversity, and multi-agent capture geometry."
         authors={["A. YADAV", "ASHOKA UNIV."]}
@@ -74,10 +72,6 @@ export default function SharedBeliefsPage() {
           "What would be needed to validate a transferable threshold — stated as open, not done",
         ]}
       />
-
-      <ReviewNotice>
-        Submitted to TMLR; the manuscript stays off the site while it is under review.
-      </ReviewNotice>
     </article>
   );
 }

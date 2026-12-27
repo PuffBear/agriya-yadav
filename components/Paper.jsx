@@ -133,7 +133,7 @@ export function PaperHeader({ eyebrow, title, authors, venue, status, year, abst
         }}>← {backLabel}</Link>
       </div>
 
-      <Eyebrow section={eyebrow}>{venue} · {status}</Eyebrow>
+      <Eyebrow section={eyebrow}>{[venue, status].filter(Boolean).join(" · ") || "Research"}</Eyebrow>
 
       <h1 style={{ marginTop: 14, marginBottom: 16, lineHeight: 1.12 }}>{title}</h1>
 
@@ -152,14 +152,14 @@ export function PaperHeader({ eyebrow, title, authors, venue, status, year, abst
             <span>{a}</span>
           </React.Fragment>
         ))}
-        <span style={{ marginLeft: "auto" }}>{year} · {status.toUpperCase()}</span>
+        <span style={{ marginLeft: "auto" }}>{[year, status?.toUpperCase()].filter(Boolean).join(" · ")}</span>
       </div>
 
       <p style={{
         fontFamily: "var(--font-serif)", fontSize: 17, fontStyle: "italic",
         color: "var(--ink-2)", lineHeight: 1.65, marginBottom: 28,
       }}>
-        <strong style={{ fontStyle: "normal" }}>Abstract.</strong>&ensp;{abstract}
+        <strong style={{ fontStyle: "normal" }}>{backHref === "/work" ? "Question." : "Abstract."}</strong>&ensp;{abstract}
       </p>
     </>
   );
@@ -208,9 +208,9 @@ export function RequestFullWriteup({ paper, covers }) {
         fontFamily: "var(--font-serif)", fontSize: 17, lineHeight: 1.6,
         color: "var(--ink-2)", margin: "0 0 16px", maxWidth: 580,
       }}>
-        What&rsquo;s above is the abstract and the headline result. The longer
+        The longer
         version — method, ablations, failure modes, and the parts that
-        didn&rsquo;t work — goes out by email while this is under review.
+        didn&rsquo;t work — goes out by email.
         Drop me a line and say roughly what you&rsquo;re interested in.
       </p>
 

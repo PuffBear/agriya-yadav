@@ -1,7 +1,7 @@
 "use client";
 import React from 'react';
 import {
-  SectionRule, PaperHeader, ReviewNotice, RequestFullWriteup, TerminalBlock,
+  SectionRule, PaperHeader, RequestFullWriteup, TerminalBlock,
 } from "@/components/Paper";
 import { SaddleNodeChart } from "@/components/Charts";
 
@@ -10,9 +10,8 @@ export default function CptGradientDynamicsPage() {
     <article className="container-prose" style={{ padding: "48px var(--s-7) 32px" }}>
 
       <PaperHeader
-        eyebrow="03"
+        eyebrow="02"
         venue="AAMAS 2027"
-        status="submitted"
         year="2027"
         title="Probability weighting traps risk-sensitive learners in multi-agent coordination."
         authors={["A. YADAV", "ASHOKA UNIV."]}
@@ -115,10 +114,6 @@ export default function CptGradientDynamicsPage() {
           "Practical implications and limitations",
         ]}
       />
-
-      <ReviewNotice>
-        Submitted to AAMAS 2027; the manuscript stays off the site while it is under review.
-      </ReviewNotice>
     </article>
   );
 }

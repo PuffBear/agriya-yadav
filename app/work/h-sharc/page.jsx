@@ -13,7 +13,7 @@ export default function HSharcPage() {
         title="h-ShARC: teaching a routing policy to care about its worst days"
         github={REPO}
         year="2025 — 2026"
-        kind="Research project"
+        kind="Project"
         words="1,500"
         tags={["RL", "Combinatorial optimisation", "Risk"]}
         note={<>Note: this is work in progress. The results below are from one setting — 60

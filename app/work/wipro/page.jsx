@@ -1,44 +1,35 @@
 "use client";
 import React from 'react';
 import {
-  SectionRule, PaperHeader, ReviewNotice, RequestFullWriteup,
+  SectionRule, PaperHeader, RequestFullWriteup,
 } from "@/components/Paper";
 import { CollapseBoundaryChart, HorizonSlideChart, LossAversionTransferChart } from "@/components/Charts";
 
-export default function CoordinationCollapsePage() {
+export default function WiproPage() {
   return (
     <article className="container-prose" style={{ padding: "48px var(--s-7) 32px" }}>
 
       <PaperHeader
-        eyebrow="02"
-        venue="TMLR"
-        status="submitted"
-        year="2026"
-        title="Measuring coordination-collapse boundaries in reward-mixed cooperative MARL."
-        authors={["A. YADAV", "ASHOKA UNIV."]}
-        abstract={<>
-          Cooperative MARL can settle into low-cooperation lazy-agent behavior when
-          agents&rsquo; local incentives dominate the team objective. We study not only
-          whether reward centralization mitigates this failure, but <em>where</em> a trained
-          population crosses into a pre-specified collapse region. We sweep the local-to-team
-          reward mixture w, estimate P(collapse | w), and report the midpoint w<sub>crit</sub>
-          with bootstrap confidence intervals; on our primary supply-chain testbed
-          w<sub>crit</sub> = 0.666 [0.635, 0.694]. Using this boundary instrument, we evaluate
-          a loss-averse reward transform, separating it from value-function curvature, which
-          moves the boundary in the opposite direction. Across four environment–algorithm
-          combinations the loss-aversion direction persists, while longer training horizons
-          move the boundary leftward.
-        </>}
+        backHref="/work"
+        backLabel="All work"
+        venue="Internship"
+        year="May – June 2026"
+        title="Wipro · AI intern"
+        authors={["A. YADAV", "GURGAON"]}
+        abstract="How much should a team share its rewards before cooperation breaks down?"
       />
 
       <p className="t-prose">
-        That decentralized reward shaping cannot match centralized training is broadly
-        accepted, and the lazy-agent and credit-assignment literature mitigates the
-        pathology. What none of it supplies is the <em>location</em>. The question here is
-        twofold: does coordination collapse admit a measurable critical centralization
-        threshold, and do prospect-theoretic reward transforms systematically shift it? The
-        first is a measurement problem — the paper&rsquo;s primary contribution. The second
-        is a question the instrument then makes answerable.
+        In a supply chain, each agent can earn a reward for its own performance or
+        for how well the whole chain does. I varied the weight w on the team reward
+        and measured how often agents stopped doing their share of the work.
+      </p>
+      <p className="t-prose">
+        I defined the threshold as the point where half the runs met the same
+        pre-set criterion for low cooperation. On the six-node supply chain, that
+        point was w<sub>crit</sub> = 0.666, with a bootstrap confidence interval
+        of [0.635, 0.694]. I then tested how the result changed with training time,
+        loss aversion and the curvature of the value function.
       </p>
 
       <SectionRule />
@@ -72,7 +63,7 @@ export default function CoordinationCollapsePage() {
       </p>
 
       <RequestFullWriteup
-        paper="Measuring coordination-collapse boundaries in reward-mixed cooperative MARL"
+        paper="Wipro — shared rewards and cooperation"
         covers={[
           "The instrument: pre-registered collapse labels, the estimator, and the bootstrap and Firth CI machinery",
           "Why the attractor language was dropped — the bimodality and dip tests that failed to reject unimodality",
@@ -82,10 +73,6 @@ export default function CoordinationCollapsePage() {
           "The deconfounded position sweep that rules out a topological reading of it",
         ]}
       />
-
-      <ReviewNotice>
-        Submitted to TMLR; the manuscript stays off the site while it is under review.
-      </ReviewNotice>
     </article>
   );
 }

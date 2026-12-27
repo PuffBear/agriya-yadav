@@ -3,7 +3,7 @@ import React from 'react';
 /* Footer.jsx — single-line footer with section sign + IST clock */
 
 function Footer() {
-  const [time, setTime] = React.useState(new Date());
+  const [time, setTime] = React.useState(null);
   React.useEffect(() => {
     const id = setInterval(() => setTime(new Date()), 1000);
     return () => clearInterval(id);
@@ -11,8 +11,8 @@ function Footer() {
   return (
     <footer className="footer">
       <div className="container footer-inner">
-        <span><span style={{ color: "var(--clay)" }}>§</span> &nbsp; Gurugram → wherever &nbsp; · &nbsp; v2026.11</span>
-        <span style={{ fontVariantNumeric: "tabular-nums" }}>{time.toLocaleTimeString("en-GB", { timeZone: "Asia/Kolkata", hour12: false })} IST</span>
+        <span><span style={{ color: "var(--clay)" }}>§</span> &nbsp; Gurugram → wherever &nbsp; · &nbsp; v2026.12</span>
+        <span style={{ fontVariantNumeric: "tabular-nums" }}>{time?.toLocaleTimeString("en-GB", { timeZone: "Asia/Kolkata", hour12: false })} IST</span>
       </div>
     </footer>
   );
