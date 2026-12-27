@@ -40,13 +40,13 @@
 const el=id=>document.getElementById(id), game=el('game'), content=el('content'), err=el('error');
 const names={handshake:'Handshake',bluff:'Bluff',skin:'Skin'};
 const messages=['Our interests are aligned.','Our interests are different.','You should continue.','You should exit.','Remain silent.'];
-let mode=null,token=null,view=null,busy=false,generation=0,poll=null,retry=null,deadline=0;
+let mode=null,token=null,view=null,busy=false,inflight=null,pending=null,generation=0,poll=null,retry=null,deadline=0;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cap=s=>s?s[0].toUpperCase()+s.slice(1):'—', fmt=n=>n===0?'0':(n>0?'+':'')+Number(n.toFixed(2));
 const btn=(label,value,secondary=false)=>'<button '+(secondary?'class="secondary" ':'')+'data-action="'+esc(value)+'">'+esc(label)+'</button>';
 const row=(title,body)=>'<div class="private"><div class="mono">'+title+'</div><p style="margin:7px 0 0">'+body+'</p></div>';
 const actions=s=>'<div class="actions">'+s+'</div>';
-const setButtons=()=>{document.querySelectorAll('[data-action]').forEach(b=>b.disabled=busy)};
+const setButtons=()=>{document.querySelectorAll('[data-action]').forEach(b=>b.disabled=Boolean(pending)||inflight==='act'||inflight==='join')};
 function render(v){
  view=v; deadline=Date.now()+(v.remaining||0); el('mode-title').textContent=names[mode];
  el('opponent').textContent=v.opponent?'Opponent: '+v.opponent:'';
@@ -94,31 +94,52 @@ function render(v){
    }
   }
  }
- content.innerHTML=h;setButtons();tick();
+ if(content.dataset.rendered!==h){content.innerHTML=h;content.dataset.rendered=h;}setButtons();tick();
 }
 function tick(){const t=el('time');t.textContent=view&&['playing','waiting'].includes(view.status)?Math.max(0,Math.ceil((deadline-Date.now())/1000))+'s':'';}
 setInterval(tick,250);
 function schedule(){clearTimeout(poll);if(mode&&view&&['waiting','playing'].includes(view.status))poll=setTimeout(()=>request('status'),1500)}
-async function request(op,value){
- if(busy||!mode)return; busy=true;setButtons();clearTimeout(poll);clearTimeout(retry);const gen=generation, m=mode,t=token;
+async function request(op,value,phase=view?.phase){
+ if(!mode)return;
+ if(busy){
+  if(op==='act'&&!pending){pending={op,value,phase};err.textContent='Submitting your choice…';setButtons();}
+  return;
+ }
+ busy=true;inflight=op;setButtons();clearTimeout(poll);clearTimeout(retry);const gen=generation, m=mode,t=token;
+ let failed=false;
  try{
-  const res=await fetch('/api/ack',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({mode:m,token:t,op,phase:view?.phase,value})});
+  const res=await fetch('/api/ack',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({mode:m,token:t,op,phase,value})});
   const data=await res.json();if(gen!==generation)return;
   if(!res.ok)throw Error(data.error||'Connection failed.');
   err.textContent='';render(data);
- }catch(e){if(gen===generation){err.textContent=e.message+' Retrying…';retry=setTimeout(()=>request(op,value),2000);}}
- finally{if(gen===generation){busy=false;setButtons();if(!err.textContent)schedule()}}
+ }catch(e){
+  if(gen===generation){
+   failed=true;
+   err.textContent=op==='act'?'Your choice is queued. Reconnecting…':'Reconnecting to the match server…';
+   if(op==='act')pending={op,value,phase};
+   else if(!pending)retry=setTimeout(()=>request(op,value,phase),2000);
+  }
+ }finally{
+  if(gen===generation){
+   busy=false;inflight=null;setButtons();
+   if(pending){
+    const next=pending;
+    if(view?.status==='done'||view?.phase!==next.phase){pending=null;err.textContent='';setButtons();schedule();}
+    else retry=setTimeout(()=>{if(gen!==generation)return;pending=null;request(next.op,next.value,next.phase)},failed?1500:0);
+   }else if(!failed)schedule();
+  }
+ }
 }
 function cancel(){
  clearTimeout(poll);clearTimeout(retry);
  if(mode&&(!view||view.status!=='done'))fetch('/api/ack',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode,token,op:'leave'}),keepalive:true}).catch(()=>{});
- generation++;busy=false;mode=null;token=null;view=null;game.classList.add('hidden');
+ generation++;busy=false;inflight=null;pending=null;mode=null;token=null;view=null;game.classList.add('hidden');
 }
 function start(m){
  cancel();mode=m;token=Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');game.classList.remove('hidden');err.textContent='';render({status:'waiting',remaining:10000});game.scrollIntoView({block:'start'});request('join');
 }
 document.querySelectorAll('[data-start]').forEach(b=>b.addEventListener('click',()=>start(b.dataset.start)));
-content.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b||busy)return;if(b.dataset.action==='replay')start(mode);else request('act',b.dataset.action)});
+content.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b||b.disabled)return;if(b.dataset.action==='replay')start(mode);else request('act',b.dataset.action)});
 el('leave').addEventListener('click',cancel);
 window.addEventListener('pagehide',()=>{if(mode&&view?.status!=='done')navigator.sendBeacon('/api/ack',new Blob([JSON.stringify({mode,token,op:'leave'})],{type:'application/json'}))});
 })();
