@@ -2,7 +2,7 @@
 import React from 'react';
 import Link from "next/link";
 import Image from "next/image";
-import { Eyebrow, StatBlock, Footnote } from "@/components/Primitives";
+import { Eyebrow, StatBlock } from "@/components/Primitives";
 import { PAPERS } from "./research/papers";
 /* HomePage.jsx — landing page */
 
@@ -38,7 +38,7 @@ function HomePage() {
               Agriya Yadav
             </h1>
             <p style={{ fontFamily: "var(--font-serif)", fontSize: 22, lineHeight: 1.35, margin: "10px 0 0", color: "var(--ink-2)" }}>
-              Math, code, and the occasional <em>winning</em><span className="t-fnref">¹</span> shot.
+              I spend a lot of time thinking about <em>games</em>.
             </p>
             <p style={{ fontFamily: "var(--font-serif)", fontSize: 18, lineHeight: 1.6, margin: "28px 0 0", color: "var(--ink-2)" }}>
               I&rsquo;m a senior at <a href="https://www.ashoka.edu.in/" target="_blank" rel="noopener noreferrer">Ashoka</a> reading mathematics and computer science. My work sits mostly on deep learning, game theory, and reinforcement learning. Most recently I’ve tackled questions specifically on how agents coordinate. Lately been working and reading a lot on physical AI.
@@ -149,13 +149,6 @@ function HomePage() {
           }}>
             been reading up a lot on physical ai, specifically in a multi-agent setting. too early to write the page it deserves, so this is the whole announcement - the work above is most of the reason it exists.
           </p>
-        </div>
-      </section>
-
-      {/* Footnotes */}
-      <section className="container" style={{ padding: "72px var(--s-7) 24px" }}>
-        <div style={{ borderTop: "1px solid var(--rule)", paddingTop: 18, display: "flex", flexDirection: "column", gap: 8, maxWidth: 720 }}>
-          <Footnote n="1">Winning is a strong word. Before the match, my <Link href="/work/turnsports">tennis model</Link> picks the winner about two times in three, and on grass it does worse.</Footnote>
         </div>
       </section>
     </div>
