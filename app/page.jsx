@@ -2,7 +2,7 @@
 import React from 'react';
 import Link from "next/link";
 import Image from "next/image";
-import { Eyebrow, Footnote } from "@/components/Primitives";
+import { Eyebrow, StatBlock, Footnote } from "@/components/Primitives";
 import { PAPERS } from "./research/papers";
 /* HomePage.jsx — landing page */
 
@@ -90,26 +90,70 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="container" style={{ padding: "48px var(--s-7) 0" }}>
-        <Eyebrow section="03" style={{ marginBottom: 16 }}>Recent little wins</Eyebrow>
-        <div className="t-prose" style={{ borderTop: "1px solid var(--rule)", paddingTop: 18 }}>
-          <p>Just finished watching <a href="https://www.imdb.com/title/tt24053860/"><em>The Day of the Jackal</em></a>.</p>
-          <p>Struggled to leave the old Harry Potter movies behind, but most definitely loving the <a href="https://www.imdb.com/title/tt13918446/">HBO show</a>.</p>
+      <section className="container" style={{ padding: "72px var(--s-7) 0" }}>
+        <Eyebrow section="03" style={{ marginBottom: 18 }}>Recent little wins</Eyebrow>
+        <div className="stack-sm" style={{
+          display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+          borderTop: "1px solid var(--rule)", borderBottom: "1px solid var(--rule)",
+        }}>
+          <StatBlock
+            num={<a href="https://www.imdb.com/title/tt24053860/">The Day of the Jackal</a>}
+            label="Just finished watching"
+          />
+          <StatBlock
+            num={<a href="https://www.imdb.com/title/tt13918446/">Harry Potter</a>}
+            label="Now watching · HBO"
+            footnote="struggled to leave the old harry potter movies behind, but mostly definitely loving the HBO show"
+          />
         </div>
       </section>
 
-      <section className="container" style={{ padding: "40px var(--s-7) 0" }}>
-        <Eyebrow section="04" style={{ marginBottom: 16 }}>Lately</Eyebrow>
-        <div className="stack-sm" style={{ borderTop: "1px solid var(--rule)", paddingTop: 18, display: "grid", gridTemplateColumns: "1fr 3fr", gap: 24 }}>
-          <h2 aria-label="Under wraps" style={{ color: "var(--clay)", letterSpacing: "0.12em" }}>*****</h2>
-          <p className="t-prose" style={{ maxWidth: 680, margin: 0 }}>
+      <section className="container" style={{ padding: "72px var(--s-7) 0" }}>
+        <Eyebrow section="04" style={{ marginBottom: 18 }}>Lately</Eyebrow>
+        <div className="stack-sm" style={{
+          borderTop: "1px solid var(--rule)",
+          borderBottom: "1px solid var(--rule)",
+          padding: "28px 0",
+          display: "grid",
+          gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.4fr)",
+          gap: 40,
+          alignItems: "baseline",
+        }}>
+          <div>
+            <div style={{
+              fontFamily: "var(--font-serif)",
+              fontSize: 34,
+              fontWeight: 500,
+              letterSpacing: "-0.02em",
+              lineHeight: 1.05,
+            }}>
+              *****
+            </div>
+            <div style={{
+              fontFamily: "var(--font-mono)",
+              fontSize: 10,
+              letterSpacing: "0.14em",
+              textTransform: "uppercase",
+              color: "var(--clay)",
+              marginTop: 8,
+            }}>
+              Physical AI &nbsp;·&nbsp; early
+            </div>
+          </div>
+          <p style={{
+            fontFamily: "var(--font-serif)",
+            fontSize: 19,
+            lineHeight: 1.6,
+            margin: 0,
+            color: "var(--ink-2)",
+          }}>
             been reading up a lot on physical ai, specifically in a multi-agent setting. too early to write the page it deserves, so this is the whole announcement - the work above is most of the reason it exists.
           </p>
         </div>
       </section>
 
       {/* Footnotes */}
-      <section className="container" style={{ padding: "40px var(--s-7) 24px" }}>
+      <section className="container" style={{ padding: "72px var(--s-7) 24px" }}>
         <div style={{ borderTop: "1px solid var(--rule)", paddingTop: 18, display: "flex", flexDirection: "column", gap: 8, maxWidth: 720 }}>
           <Footnote n="1">Winning is a strong word. Before the match, my <Link href="/work/turnsports">tennis model</Link> picks the winner about two times in three, and on grass it does worse.</Footnote>
         </div>
