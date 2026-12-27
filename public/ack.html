@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acknowledgement does not Imply Compatibility · Agriya Yadav</title>
+<meta name="description" content="Three interactive games about acknowledgement, private incentives, and credible communication.">
+<style>
+:root{color-scheme:light;--paper:#f5f1e7;--ink:#21251f;--muted:#62665d;--rule:#d4d0c4;--accent:#a84935;--green:#255b50;--white:#fcfaf4}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif}a{color:inherit;text-underline-offset:4px}header{border-bottom:1px solid var(--rule)}nav{max-width:1000px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:18px 24px;gap:20px}nav a{text-decoration:none}nav div{display:flex;gap:20px;flex-wrap:wrap}nav div a{font-size:14px}main{max-width:1000px;margin:auto;padding:52px 24px 80px}h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.14;letter-spacing:-.02em}h1{font-size:clamp(38px,6vw,64px);max-width:800px;margin:12px 0 18px}h2{font-size:32px;margin:0 0 12px}h3{font-size:24px;margin:0 0 8px}p{margin:0 0 13px}small,.mono{font:12px/1.5 ui-monospace,SFMono-Regular,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.label{color:var(--accent)}.intro{font:20px/1.5 Georgia,serif;max-width:660px}.byline{font-size:14px;color:var(--muted);margin-bottom:30px}.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0 36px}.mode{border:1px solid var(--rule);padding:18px;background:transparent;display:flex;flex-direction:column;gap:10px}.mode p{font-size:14px;flex:1;color:var(--muted)}button{font:inherit;border:1px solid var(--ink);border-radius:3px;background:var(--ink);color:white;padding:10px 15px;cursor:pointer}button.secondary{background:transparent;color:var(--ink);border-color:var(--rule)}button:disabled{opacity:.5;cursor:default}button:hover:not(:disabled){border-color:var(--accent);background:var(--accent);color:white}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.panel{border:1px solid var(--rule);background:var(--white);padding:clamp(18px,4vw,35px);scroll-margin-top:20px;margin-bottom:38px}.top{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--rule);margin-bottom:23px}.private{padding:16px;border-left:3px solid var(--green);background:#e8eee5;margin:18px 0}.private .mono{color:var(--green)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.score{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.score>div{border:1px solid var(--rule);padding:14px}.score strong{font:42px Georgia,serif;display:block}.note{color:var(--muted);font-size:14px}.error{color:var(--accent);margin-top:12px}.hidden{display:none}details{border-top:1px solid var(--rule);padding:16px 0}summary{cursor:pointer;font-weight:600}details p{margin:12px 0 0;max-width:760px}footer{border-top:1px solid var(--rule);margin-top:35px;padding-top:15px;color:var(--muted);font-size:13px}.status{color:var(--green)}.nowrap{white-space:nowrap}@media(max-width:670px){nav{align-items:flex-start;flex-direction:column;gap:12px}nav div{gap:14px}.modes{grid-template-columns:1fr}main{padding-top:32px}.mode{gap:5px}.mode p{margin-bottom:6px}}
+</style>
+</head><body>
+<header><nav aria-label="Navigation"><a href="/">← Home</a><div><a href="#handshake">Handshake</a><a href="#bluff">Bluff</a><a href="#skin">Skin</a><a href="#paper">The paper</a></div></nav></header>
+<main>
+<div class="mono label">Math4AI · AAAI 2027 Workshop</div>
+<h1>Acknowledgement does not Imply Compatibility.</h1>
+<p class="byline">Agriya Yadav &amp; Samarjeet Malik</p>
+<p class="intro">Two agents can both say yes and still want different things. Can you reach an agreement that actually works?</p>
+<section id="play" aria-label="Choose a game">
+<div class="modes">
+<article id="handshake" class="mode"><small>01 · Agreement</small><h3>Handshake</h3><p>Privately decide whether to accept a common lottery, then whether to follow its realised outcome.</p><button data-start="handshake">Play Handshake</button></article>
+<article id="bluff" class="mode"><small>02 · Cheap talk</small><h3>Bluff</h3><p>One player knows the truth. The other must decide whether to continue after receiving a costless message.</p><button data-start="bluff">Play Bluff</button></article>
+<article id="skin" class="mode"><small>03 · Costly signalling</small><h3>Skin</h3><p>Can a costly disclosure distinguish a genuinely compatible partner from one trying to imitate them?</p><button data-start="skin">Play Skin</button></article>
+</div>
+<p class="note" id="match-note">Automatically matched with another visitor playing the same mode. If nobody joins within ten seconds, you play a rule-based AI opponent. No login or room code.</p>
+</section>
+<section id="game" class="panel hidden" aria-label="Game">
+<div class="top"><span id="mode-title" class="mono label"></span><span id="opponent" class="mono status"></span><span id="time" class="mono nowrap"></span><button id="leave" class="secondary">Leave</button></div>
+<div id="content" aria-live="polite"></div><div id="error" class="error" role="alert"></div>
+</section>
+<section id="paper">
+<h2>What the games test</h2>
+<details open><summary>Handshake · When an agreement is not enough</summary><p>Agreement is judged against each person's own expected surplus. For a shared lottery with probability <i>p</i> of the latency outcome, the two possible expected surpluses are 5<i>p</i> − 2 and 3 − 5<i>p</i>. Opposite objectives can both accept when 40% ≤ <i>p</i> ≤ 60%; identical objectives are compatible in the sense used in this game. After the draw, an option to exit illustrates the difference between agreeing ex ante and taking an action ex post. This exit stage is an additional game mechanic, not a claim that the paper's commitment model permits reneging.</p></details>
+<details><summary>Bluff · Can costless words resolve uncertainty?</summary><p>The receiver gets +2 for continuation with a compatible partner and −4 with an incompatible one. Leaving gives 0. Without informative evidence, their expected payoff is 6<i>q</i> − 4, so continuation is worthwhile only when <i>q</i> ≥ 2/3. The sender gets +3 for continuation regardless of type, so a costless message does not provide a separating incentive. Human behaviour can depart from the equilibrium prediction.</p></details>
+<details><summary>Skin · When evidence has a cost</summary><p>The compatible sender pays 1 to disclose, whereas the incompatible sender pays a public cost <i>k</i>. If the receiver would otherwise leave, a compatible sender strictly benefits from disclosure and an incompatible sender strictly loses from imitating when <i>k</i> &gt; 3. At 3 the latter is indifferent; below 3 imitation is profitable if disclosure secures continuation. When the prior already favours continuation, pooling is possible. These rounds are simplified illustrations of the paper’s clarification and credibility mechanisms, not exhaustive experimental replications.</p></details>
+</section>
+<footer><a href="/research">Back to research</a> · Anonymous rounds, no leaderboard. Session state is temporary.</footer>
+</main>
+<script>
+(()=>{
+const el=id=>document.getElementById(id), game=el('game'), content=el('content'), err=el('error');
+const names={handshake:'Handshake',bluff:'Bluff',skin:'Skin'};
+const messages=['Our interests are aligned.','Our interests are different.','You should continue.','You should exit.','Remain silent.'];
+let mode=null,token=null,view=null,busy=false,generation=0,poll=null,retry=null,deadline=0;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):'—', fmt=n=>n===0?'0':(n>0?'+':'')+Number(n.toFixed(2));
+const btn=(label,value,secondary=false)=>'<button '+(secondary?'class="secondary" ':'')+'data-action="'+esc(value)+'">'+esc(label)+'</button>';
+const row=(title,body)=>'<div class="private"><div class="mono">'+title+'</div><p style="margin:7px 0 0">'+body+'</p></div>';
+const actions=s=>'<div class="actions">'+s+'</div>';
+const setButtons=()=>{document.querySelectorAll('[data-action]').forEach(b=>b.disabled=busy)};
+function render(v){
+ view=v; deadline=Date.now()+(v.remaining||0); el('mode-title').textContent=names[mode];
+ el('opponent').textContent=v.opponent?'Opponent: '+v.opponent:'';
+ el('leave').textContent=v.status==='done'?'Close':'Leave';let h='';
+ if(v.status==='waiting'){h='<h2>Looking for a partner.</h2><p>Matching with another visitor. You will get an AI opponent if nobody is available.</p>';}
+ else if(v.status==='busy'||v.status==='idle'){h='<h2>No active match.</h2><p>Try again when you are ready.</p>'+actions(btn('Try again','replay'));}
+ else if(v.status==='done'){
+  if(!v.scores){h='<h2>Round ended.</h2><p>'+ (v.reason==='timeout'?'A player ran out of time.':'A player left the round.')+'</p>'+actions(btn('Play again','replay')); }
+  else {
+   h='<h2>Round complete.</h2><div class="score"><div><small>Your score</small><strong>'+fmt(v.scores[v.role])+'</strong></div><div><small>Partner score</small><strong>'+fmt(v.scores[1-v.role])+'</strong></div></div>';
+   if(mode==='handshake'){
+    h+='<p><b>Objectives:</b> you preferred '+v.types[v.role]+', your partner preferred '+v.types[1-v.role]+'. '+(v.compatible?'Your preferred outcomes matched.':'Your preferred outcomes differed.')+'</p><p><b>Acknowledgement:</b> you '+(v.ack[v.role]==='acknowledge'?'acknowledged':'rejected')+'; your partner '+(v.ack[1-v.role]==='acknowledge'?'acknowledged':'rejected')+'.</p>';
+    h+='<p><b>Committed expected surplus:</b> you '+fmt(v.types[v.role]==='latency'?5*v.p/100-2:3-5*v.p/100)+'; partner '+fmt(v.types[1-v.role]==='latency'?5*v.p/100-2:3-5*v.p/100)+'.</p>';
+    h+=v.reason==='rejected'?'<p>The agreement did not form, so neither player received a payoff.</p>':'<p><b>Draw:</b> '+cap(v.outcome)+'. You chose '+v.follow[v.role]+', your partner chose '+v.follow[1-v.role]+'. '+(v.reason==='followed'?'Both followed the outcome.':'At least one player exited; both receive the outside payoff of 0.')+'</p>';
+    h+='<p class="note">Acknowledgement reveals willingness to accept a lottery, not necessarily shared preferences. The follow/exit stage is an added demonstration of ex-post incentives.</p>';
+   }else{
+    h+='<p><b>True type:</b> '+(v.compatible?'Compatible':'Incompatible')+'. <b>Signal:</b> '+esc(v.signal)+'. <b>Receiver:</b> '+cap(v.decision)+'.</p>';
+    if(mode==='skin')h+='<p><b>Disclosure cost paid:</b> '+(v.signal==='disclose'?(v.compatible?1:v.k):0)+'. '+(v.q>=100*2/3?'Continuation already has nonnegative prior value, so a signal is not required.':v.k>3?'Imitating a disclosure would cost an incompatible sender more than continuation is worth.':v.k===3?'Imitation is exactly break-even if disclosure secures continuation.':'Imitation can be profitable if disclosure secures continuation.')+'</p>';
+    else h+='<p>The receiver’s prior expected surplus was '+fmt(6*v.q/100-4)+'. Both types of sender gain from continuation; words alone do not provide an incentive to reveal the truth.</p>';
+   }
+   h+=actions(btn('Play again','replay'));
+  }
+ }else if(v.status==='playing'){
+  if(mode==='handshake'){
+   const own=v.type, ev=own==='latency'?5*v.p/100-2:3-5*v.p/100;
+   h='<h2>'+(v.phase==='ack'?'Would you acknowledge?':'Will you follow?')+'</h2><p>Public lottery: <b>'+v.p+'% latency</b> · <b>'+(100-v.p)+'% cost</b>.</p>'+row('Your private objective','You prefer <b>'+own+'</b>: +3 if it occurs, −2 otherwise. Exit gives 0. Your partner’s objective is hidden.');
+   if(v.phase==='ack'){
+    h+='<p>If you commit to the lottery, your expected score is <b>'+fmt(ev)+'</b>. Both must acknowledge for the draw to happen.</p>';
+    h+=v.ownAck?'<p><b>You chose '+v.ownAck+'.</b> Waiting for your partner.</p>':actions(btn('Acknowledge','acknowledge')+btn('Reject','reject',true));
+   }else{
+    h+='<p>Both acknowledged. The lottery selected <b>'+v.outcome+'</b>. Your realised payoff if both follow is <b>'+fmt(own===v.outcome?3:-2)+'</b>. If either exits, both get 0.</p>';
+    h+=v.ownFollow?'<p><b>You chose '+v.ownFollow+'.</b> Waiting for your partner.</p>':actions(btn('Follow','follow')+btn('Exit','exit',true));
+   }
+  }else{
+   const sender=v.role===1;
+   h='<h2>'+(sender?(v.phase==='signal'?'What will you tell them?':'Waiting for the receiver.'):(v.phase==='signal'?'Waiting for the sender.':'Would you continue?'))+'</h2><p>You are the <b>'+(sender?'sender (B)':'receiver (A)')+'</b>. Public compatibility probability: <b>'+v.q+'%</b>.</p>';
+   if(mode==='skin')h+='<p>Disclosure costs 1 for a compatible sender and '+v.k+' for an incompatible sender, paid even if the receiver exits.</p>';
+   if(sender){
+    h+=row('Your private information','You are <b>'+(v.compatible?'compatible':'incompatible')+'</b>. You earn +3 if the receiver continues, otherwise 0.'+(mode==='skin'?' Your disclosure cost is <b>'+(v.compatible?1:v.k)+'</b>.':''));
+    h+=v.phase==='signal'?actions(mode==='bluff'?messages.map(m=>btn(m,m)).join(''):btn('Disclose','disclose')+btn('Stay silent','silent',true)):'<p>You chose <b>'+esc(v.ownSignal)+'</b>. Waiting for the receiver’s decision.</p>';
+   }else{
+    h+='<p>Continuing gives you +2 if compatible, −4 if incompatible. Exiting gives 0. The sender gains +3 from continuation regardless of their type.</p>';
+    if(v.phase==='decision')h+=row('Received signal',esc(v.signal))+actions(btn('Continue','continue')+btn('Exit','exit',true));
+    else h+='<p>The sender knows their type. You do not.</p>';
+   }
+  }
+ }
+ content.innerHTML=h;setButtons();tick();
+}
+function tick(){const t=el('time');t.textContent=view&&['playing','waiting'].includes(view.status)?Math.max(0,Math.ceil((deadline-Date.now())/1000))+'s':'';}
+setInterval(tick,250);
+function schedule(){clearTimeout(poll);if(mode&&view&&['waiting','playing'].includes(view.status))poll=setTimeout(()=>request('status'),1500)}
+async function request(op,value){
+ if(busy||!mode)return; busy=true;setButtons();clearTimeout(poll);clearTimeout(retry);const gen=generation, m=mode,t=token;
+ try{
+  const res=await fetch('/api/ack',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({mode:m,token:t,op,phase:view?.phase,value})});
+  const data=await res.json();if(gen!==generation)return;
+  if(!res.ok)throw Error(data.error||'Connection failed.');
+  err.textContent='';render(data);
+ }catch(e){if(gen===generation){err.textContent=e.message+' Retrying…';retry=setTimeout(()=>request(op,value),2000);}}
+ finally{if(gen===generation){busy=false;setButtons();if(!err.textContent)schedule()}}
+}
+function cancel(){
+ clearTimeout(poll);clearTimeout(retry);
+ if(mode&&(!view||view.status!=='done'))fetch('/api/ack',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode,token,op:'leave'}),keepalive:true}).catch(()=>{});
+ generation++;busy=false;mode=null;token=null;view=null;game.classList.add('hidden');
+}
+function start(m){
+ cancel();mode=m;token=Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');game.classList.remove('hidden');err.textContent='';render({status:'waiting',remaining:10000});game.scrollIntoView({block:'start'});request('join');
+}
+document.querySelectorAll('[data-start]').forEach(b=>b.addEventListener('click',()=>start(b.dataset.start)));
+content.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b||busy)return;if(b.dataset.action==='replay')start(mode);else request('act',b.dataset.action)});
+el('leave').addEventListener('click',cancel);
+window.addEventListener('pagehide',()=>{if(mode&&view?.status!=='done')navigator.sendBeacon('/api/ack',new Blob([JSON.stringify({mode,token,op:'leave'})],{type:'application/json'}))});
+})();
+</script>
+</body></html>

@@ -10,7 +10,7 @@ function PaperRow({ p }) {
   const [hover, setHover] = React.useState(false);
 
   const Row = p.hasDetail ? Link : "article";
-  const props = p.hasDetail ? { href: `/research/${p.slug}` } : {};
+  const props = p.hasDetail ? { href: p.href || `/research/${p.slug}` } : {};
   return (
     <Row
       {...props}
