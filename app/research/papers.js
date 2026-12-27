@@ -61,6 +61,7 @@ export const PAPERS = [
     num: "04",
     title: "Acknowledgement does not Imply Compatibility",
     venue: "Math4AI · AAAI 2027 Workshop",
+    projectUrl: "/ack",
     hasDetail: false,
   },
 ];
