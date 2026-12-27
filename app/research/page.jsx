@@ -9,12 +9,12 @@ import { PAPERS } from "./papers";
 function PaperRow({ p }) {
   const [hover, setHover] = React.useState(false);
 
-  const Row = p.projectUrl ? "a" : Link;
-  const href = p.projectUrl ?? `/research/${p.slug}`;
+  const Row = p.hasDetail ? Link : "article";
+  const props = p.hasDetail ? { href: `/research/${p.slug}` } : {};
   return (
     <Row
-      href={href}
-      onMouseEnter={() => setHover(true)}
+      {...props}
+      onMouseEnter={() => setHover(p.hasDetail)}
       onMouseLeave={() => setHover(false)}
       style={{
         display: "block",
@@ -35,7 +35,7 @@ function PaperRow({ p }) {
         <span style={{ color: "var(--clay)" }}>№ {p.num}</span>
         <span>{[p.venue, p.collab].filter(Boolean).join(" · ")}</span>
         <span style={{ marginLeft: "auto", color: hover ? "var(--clay)" : "var(--ink-3)" }}>
-          {p.projectUrl ? "Project ↗" : "read →"}
+          {p.hasDetail ? "read →" : null}
         </span>
       </div>
 
