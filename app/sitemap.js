@@ -2,6 +2,7 @@ export default function sitemap() {
   const base = "https://agriya-yadav.vercel.app";
   return [
     { url: base, lastModified: new Date() },
+    { url: `${base}/ack`, lastModified: new Date() },
     { url: `${base}/research`, lastModified: new Date() },
     { url: `${base}/work/wipro`, lastModified: new Date() },
     { url: `${base}/research/cpt-gradient-dynamics`, lastModified: new Date() },

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://agriya-yadav.vercel.app/ack">
+<title>Acknowledgement Does Not Imply Compatibility · Math4AI 2027</title>
+<meta name="description" content="Two agents say yes. Can either outcome work for both? Try the shared GPU experiment from our Math4AI paper.">
+<style>
+:root{--paper:#f9f7ef;--ink:#172e37;--a:#006f68;--b:#b44323;--line:#c4cec5;--mono:ui-monospace,'Courier New',monospace}
+*{box-sizing:border-box}
+html{scroll-padding-top:85px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+main,nav,footer{width:min(1130px,90%);margin:auto}
+header{position:sticky;top:0;background:var(--paper);z-index:3;border-bottom:1px solid var(--line)}
+nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav{justify-content:flex-start;gap:clamp(12px,3vw,44px);height:66px;font-size:15px;font-weight:550}
+a{color:inherit;text-underline-offset:4px}
+nav a{text-decoration:none}
+nav a:first-child{border-right:1px solid var(--line);padding-right:3vw}
+a:hover,nav a:focus-visible{color:var(--b);text-decoration:underline}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3,.lead{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.06;letter-spacing:-.04em}
+h1{font-size:clamp(30px,6.7vw,88px);margin:23px 0}
+em,.b{color:var(--b)}
+.a{color:var(--a)}
+h2{font-size:clamp(34px,4vw,54px);margin:15px 0 21px;text-wrap:balance}
+h3{font-size:29px;margin-bottom:14px}
+p+p{margin-top:14px}
+small,.label,dt{font:600 12px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.intro{text-align:center;padding:clamp(46px,6vw,80px) 0 54px}
+.lead{font-size:clamp(20px,2vw,27px);letter-spacing:-.02em;line-height:1.35;margin:auto;max-width:720px}
+.intro .label{color:var(--a)}
+.links{display:flex;gap:12px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+.links a,button{font:550 14px system-ui;padding:11px 18px;border:1px solid var(--ink);border-radius:30px;text-decoration:none;background:transparent;cursor:pointer;color:inherit}
+.links a:first-child,button[aria-pressed=true]{background:var(--ink);color:white}
+.links a:hover,button:hover{background:var(--a);color:white}
+section{padding:58px 0;border-top:1px solid var(--line);display:grid;grid-template-columns: .87fr 1.13fr;gap:7%;align-items:center}
+section .label{color:var(--b)}
+.panel{padding:clamp(18px,3vw,34px);border:1px solid var(--line);border-radius:12px;background:#fffef9}
+#handshake .panel{background-color:#eaf0e9;background-image:radial-gradient(#bdcdc6 .75px,transparent .85px);background-size:13px 13px}
+.trace{font:600 13px var(--mono);display:flex;justify-content:space-between;align-items:center;gap:4px}
+.trace span{background:var(--ink);color:white;border-radius:5px;padding:11px 5%;text-align:center}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right;font-size:15px}
+td,th{padding:11px 0;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600}
+#handshake table{margin:24px 0 18px}
+.choices{display:flex;gap:7px;flex-wrap:wrap;margin-top:24px}
+.result{font-family:Georgia,serif;font-size:21px;line-height:1.3}
+#odds{grid-template-columns:1.13fr .87fr}
+#odds .panel{grid-row:1}
+svg{width:100%;display:block;font:14px var(--mono);margin-top:15px}
+input{width:100%;margin:8px 0 14px;accent-color:var(--a);cursor:ew-resize}
+output{font:600 20px var(--mono)}
+figcaption,footer,.fine{font-size:14px}
+details{margin-top:20px;border-top:1px solid var(--line);padding-top:14px;font-size:15px}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:12px}
+dl{margin:0}
+dt{color:var(--a);margin-bottom:5px}
+dd{margin:0}
+dd+dt{border-top:1px solid var(--line);margin-top:17px;padding-top:17px}
+footer{border-top:1px solid var(--line);padding:28px 0 48px}
+@media(max-width:780px){
+section,#odds{grid-template-columns:1fr;gap:26px;padding:38px 0}
+#odds .panel{grid-row:auto}
+body{font-size:16px}
+nav{font-size:clamp(11px,3.3vw,14px);gap:0;justify-content:space-between;height:56px}
+nav a:first-child{padding-right:2vw}
+.trace span{padding:10px 3%}
+button{padding:10px 12px}
+table{font-size:13px}
+h1{font-size:7.2vw;text-wrap:balance}
+}
+</style>
+</head>
+<body>
+<header><nav aria-label="Project"><a href="https://agriya-yadav.vercel.app/">← Home</a><a href="#handshake">Handshake</a><a href="#odds">Odds</a><a href="#bluff">Bluff</a><a href="#receipts">Receipts</a></nav></header>
+<main>
+<div class="intro">
+<div class="label">Math4AI Workshop &nbsp; / &nbsp; AAAI 2027</div>
+<h1>Acknowledgement<br><em>Does Not Imply</em> Compatibility</h1>
+<p class="lead">Two agents agree to share a GPU pool for a week.<br>Can they both say yes when every outcome leaves one worse off?</p>
+<div class="links"><a href="#odds">Try the experiment ↓</a><a href="mailto:agriya.yadav_ug2023@ashoka.edu.in?subject=Math4AI%20paper%20request">Request paper ↗</a></div>
+</div>
+<section id="handshake">
+<div><div class="label">01 / Handshake</div>
+<h2>Same two yeses. Different futures.</h2>
+<p>After the trial, the pool can switch to reserved capacity or stay on demand. Agent A wants predictable access. Agent B might want the same thing, or might prefer to pay only for what it uses.</p>
+<p>Both agents believe each outcome is equally likely. Switch B’s priority and watch what changes underneath the public record.</p>
+<div class="choices" role="group" aria-label="Agent B’s priority"><button id="speed" aria-pressed="false">B wants speed</button><button id="cost" aria-pressed="true">B wants savings</button></div>
+</div>
+<figure class="panel">
+<small>Public record</small>
+<div class="trace" style="margin:12px 0 26px"><span>Trial</span> → <span>A ✓</span> → <span>B ✓</span></div>
+<small>Private payoffs · leaving earns 0</small>
+<table><thead><tr><th>After the trial</th><th class="a">Agent A</th><th class="b">Agent B</th></tr></thead>
+<tbody><tr><td>Reserved</td><td>+3</td><td id="br">−2</td></tr><tr><td>On demand</td><td>−2</td><td id="bn">+3</td></tr></tbody></table>
+<figcaption class="result" aria-live="polite" id="verdict">No shared outcome. B loses with reserved capacity, and A loses on demand.</figcaption>
+</figure>
+</section>
+<section id="odds">
+<div><div class="label">02 / Odds</div>
+<h2>They can both be right.</h2>
+<p>Take the pair with opposing priorities. A wants reserved capacity and B wants on-demand access. At even odds, each expects to gain half a point. Both can rationally say yes.</p>
+<p>Move the slider. Between <strong>40% and 60%</strong>, including both endpoints, each agent expects at least as much as leaving. Yet either outcome costs one of them two points.</p>
+<details><summary>The maths behind the shaded band</summary><p>Let <i>p</i> be the probability of reserved access. A expects 3<i>p</i> − 2(1 − <i>p</i>) = 5<i>p</i> − 2. B expects 3 − 5<i>p</i>. Both clear zero when 0.4 ≤ <i>p</i> ≤ 0.6.</p><p>More generally, consider all lotteries over allowed futures. For each lottery, take the smaller of the two expected surpluses. Theorem 1 says a shared, correct lottery can support both acknowledgements exactly when the largest such minimum is nonnegative. Here it is +0.5.</p></details>
+</div>
+<figure class="panel">
+<div class="row"><label for="p">Chance of reserved access</label><output for="p" id="pct">50%</output></div>
+<svg viewBox="0 0 440 252" role="img" aria-label="A’s expected gain rises from minus two to three. B’s falls from three to minus two. Both are nonnegative from forty through sixty percent.">
+<rect x="190" y="30" width="72" height="180" fill="#deecdd"/>
+<g stroke="#ccd5ce"><path d="M46 30H406M46 210H406"/><path stroke="#73837f" stroke-dasharray="4 4" d="M46 138H406"/></g>
+<g fill="#172e37" text-anchor="middle"><text x="226" y="18">Both say yes</text><text x="20" y="35">+3</text><text x="20" y="143">0</text><text x="20" y="215">−2</text><text x="46" y="236">0%</text><text x="190" y="236">40%</text><text x="262" y="236">60%</text><text x="406" y="236">100%</text></g>
+<path d="M46 210L406 30" stroke="#006f68" stroke-width="3"/><path d="M46 30L406 210" stroke="#b44323" stroke-width="3" stroke-dasharray="7 4"/>
+<path id="marker" d="M226 30V210" stroke="#172e37"/>
+<circle id="dotA" cx="226" cy="120" r="7" fill="#006f68"/><circle id="dotB" cx="226" cy="120" r="5" fill="#b44323" stroke="white"/>
+</svg>
+<input id="p" type="range" min="0" max="100" value="50">
+<figcaption><div class="row"><strong class="a">A ━ <span id="a">+0.50</span></strong><strong class="b">B ┄ <span id="b">+0.50</span></strong></div>
+<p id="answer" class="result" style="margin-top:18px" aria-live="polite">Both say yes. Neither outcome works for both.</p></figcaption>
+</figure>
+</section>
+<section id="bluff">
+<div><div class="label">03 / Bluff</div><h2>What if we just ask?</h2>
+<p>Suppose B wants the arrangement to continue whether or not the pair is compatible. A needs convincing. Does B have a reason to tell the truth?</p>
+<p class="fine">Theorems 2 and 3 · Clarification after acknowledgement</p></div>
+<dl><dt>Talk is free</dt><dd>Both types of B want A to stay. In equilibrium, a costless message cannot change A’s probability of continuing. An outside observer may still learn something.</dd>
+<dt>Faking is expensive</dt><dd>If A would otherwise leave, a credible disclosure can settle the question. When a compatible B strictly gains from proving its case and an incompatible B would lose by faking it, only full revelation survives the Intuitive Criterion.</dd>
+<dt>A would stay anyway</dt><dd>Both types can keep quiet. That equilibrium survives the same test, so even costly disclosure offers no guarantee.</dd></dl>
+</section>
+<section id="receipts">
+<div><div class="label">04 / Receipts</div><h2>How much can a monitor see?</h2>
+<p>Mix the two pairs from the first experiment equally. A monitor that sees only the identical acknowledgements must get half its calls wrong on average. A richer history can help.</p>
+<p>In 100 fresh synthetic instances, the learned monitors came close to the best possible error for the information each received.</p></div>
+<div class="panel"><h3>Classification error</h3>
+<table><thead><tr><th>Information</th><th>Learned</th><th>Optimal</th></tr></thead><tbody><tr><td>Protocol</td><td>13.4%</td><td>13.4%</td></tr><tr><td>Public history</td><td>7.3%</td><td>7.1%</td></tr></tbody></table>
+<p class="fine" style="margin:14px 0 24px">Experiment E4 · Table S2 · 100% coverage</p>
+<p><strong>What remains open</strong></p><p>Neither language-model study validated the decision rule. The first allowed agents to exit after seeing the outcome. The second failed its pre-set checks.</p></div>
+</section>
+</main>
+<footer><a href="https://agriya-yadav.vercel.app/research">← All research</a><a href="mailto:agriya.yadav_ug2023@ashoka.edu.in">Contact Agriya ↗</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+function setPair(speed){
+  el('speed').setAttribute('aria-pressed',String(speed));
+  el('cost').setAttribute('aria-pressed',String(!speed));
+  el('br').textContent=speed?'+3':'−2';
+  el('bn').textContent=speed?'−2':'+3';
+  el('verdict').textContent=speed?'Compatible. Reserved access gives both agents +3.':'No shared outcome. B loses with reserved capacity, and A loses on demand.';
+}
+el('speed').onclick=()=>setPair(true);
+el('cost').onclick=()=>setPair(false);
+function update(){
+  const n=Number(el('p').value),x=46+3.6*n;
+  el('pct').textContent=n+'%';
+  el('p').setAttribute('aria-valuetext',n+' percent');
+  el('marker').setAttribute('d','M'+x+' 30V210');
+  for(const [id,value] of [['a',(n-40)/20],['b',(60-n)/20]]){
+    el(id).textContent=(value>0?'+':'')+value.toFixed(2);
+    const dot=el('dot'+id.toUpperCase());
+    dot.setAttribute('cx',x);
+    dot.setAttribute('cy',138-36*value);
+  }
+  el('answer').textContent=n<40?'A declines. Reserved access is too unlikely.':n>60?'B declines. On-demand access is too unlikely.':'Both say yes. Neither outcome works for both.';
+}
+el('p').oninput=update;
+update();
+</script>
+</body>
+</html>
